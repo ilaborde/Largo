@@ -40,7 +40,7 @@ export default function LargoApp() {
       setLessons(savedLessons);
       setReady(true);
     }).catch(() => { setAnnotations(DEMOS); setLessons([DEMO_LESSON]); setReady(true); });
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined);
   }, []);
 
   const filtered = useMemo(() => {

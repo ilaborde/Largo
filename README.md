@@ -56,7 +56,9 @@ Las clases y anotaciones se guardan sólo en IndexedDB del dispositivo. No exist
 
 ## GitHub Pages
 
-Esta base usa Vinext/Sites, cuyo destino natural es Cloudflare. Para GitHub Pages debe agregarse un adaptador de exportación estática y configurar el `base` con el nombre del repositorio. Se evitó hacerlo en paralelo para no mantener dos pipelines incompatibles. La PWA no depende de APIs del servidor.
+Largo mantiene dos builds: `npm run build` para Sites y `npm run build:pages` para una salida estática con base `/Largo/`. La Action `.github/workflows/pages.yml` valida, construye y publica automáticamente cada push a `main`.
+
+En GitHub, ir a **Settings → Pages** y seleccionar **Source: GitHub Actions**. No usar “Deploy from a branch”: el branch contiene el código fuente, mientras que la Action publica el artefacto estático correcto.
 
 ## Android futuro
 
